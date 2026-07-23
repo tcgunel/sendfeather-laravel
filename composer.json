@@ -1,0 +1,33 @@
+{
+    "name": "sendfeather/laravel",
+    "description": "Laravel mail transport and API client for Sendfeather.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "email",
+        "laravel",
+        "sendfeather",
+        "mailer",
+        "transport"
+    ],
+    "autoload": {
+        "psr-4": {
+            "Sendfeather\\Laravel\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Sendfeather\\Laravel\\SendfeatherServiceProvider"
+            ],
+            "aliases": {
+                "Sendfeather": "Sendfeather\\Laravel\\Facades\\Sendfeather"
+            }
+        }
+    },
+    "require": {
+        "php": "^8.3",
+        "illuminate/support": "^12.0|^13.0",
+        "illuminate/mail": "^12.0|^13.0"
+    }
+}
