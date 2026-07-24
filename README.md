@@ -2,27 +2,44 @@
 
 Laravel mail transport and API client for [Sendfeather](https://sendfeather.email).
 
+## Do you need this?
+
+Often not. Laravel's built-in `smtp` mailer works against the Sendfeather SMTP
+gateway with no package, no dependency, and nothing to keep up to date.
+
+Reach for this driver when you want the HTTP API instead:
+
+- One HTTPS round trip rather than an SMTP connection, `EHLO`, `AUTH`,
+  `MAIL FROM`, `RCPT TO`, `DATA`, `QUIT` — noticeable when a send blocks a
+  web request.
+- Works where outbound 587/465/2525 is blocked, which is most PaaS hosts.
+- Returns the Sendfeather message id synchronously, so a record can link
+  straight to its delivery timeline.
+- Structured errors for throttling, suppressed recipients, and unverified
+  domains, instead of SMTP status codes the framework swallows.
+
 ## Installation
 
-Until this package is published to Packagist, install it from GitHub as a VCS repository.
+**This package is not published yet.** It lives inside the
+[Sendfeather](https://github.com/tcgunel/sendfeather) repository at
+`packages/sendfeather-laravel`; it is not on Packagist and has no repository of
+its own, so `composer require sendfeather/laravel` cannot resolve it.
 
-Add the repository to your Laravel application's `composer.json`:
+Until it is published, point a path repository at a local checkout:
 
 ```json
 {
     "repositories": [
         {
-            "type": "vcs",
-            "url": "https://github.com/vijaythecoder/sendfeather-laravel"
+            "type": "path",
+            "url": "../sendfeather/packages/sendfeather-laravel"
         }
     ]
 }
 ```
 
-Then install the package:
-
 ```bash
-composer require sendfeather/laravel:^0.1
+composer require sendfeather/laravel:@dev
 ```
 
 ## Configuration
