@@ -5,6 +5,6 @@ return [
     // The hosted service. Self-hosted installs set SENDFEATHER_ENDPOINT to
     // their own instance; the previous default was a .test dev hostname that
     // resolved nowhere.
-    'endpoint' => env('SENDFEATHER_ENDPOINT', 'https://api.sendfeather.email'),
+    'endpoint' => env('SENDFEATHER_ENDPOINT', 'https://sendfeather.com'),
     'timeout' => env('SENDFEATHER_TIMEOUT', 15),
 ];

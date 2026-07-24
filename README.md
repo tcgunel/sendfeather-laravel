@@ -1,6 +1,6 @@
 # Sendfeather Laravel
 
-Laravel mail transport and API client for [Sendfeather](https://sendfeather.email).
+Laravel mail transport and API client for [Sendfeather](https://sendfeather.com).
 
 ## Do you need this?
 
@@ -56,11 +56,11 @@ Configure your environment:
 
 ```env
 MAIL_MAILER=sendfeather
-MAIL_FROM_ADDRESS=receipts@mail.sendfeather.email
+MAIL_FROM_ADDRESS=receipts@mail.sendfeather.com
 MAIL_FROM_NAME="Sendfeather"
 
-SENDFEATHER_ENDPOINT=https://api.sendfeather.email
-SENDFEATHER_API_KEY=ls_your_full_api_key
+SENDFEATHER_ENDPOINT=https://sendfeather.com
+SENDFEATHER_API_KEY=ulk_live_your_api_key
 SENDFEATHER_TIMEOUT=15
 ```
 
@@ -90,7 +90,7 @@ Or call the Sendfeather API client directly:
 use Sendfeather\Laravel\Facades\Sendfeather;
 
 $response = Sendfeather::emails()->send([
-    'from' => 'Sendfeather <receipts@mail.sendfeather.email>',
+    'from' => 'Sendfeather <receipts@mail.sendfeather.com>',
     'to' => ['person@example.com'],
     'subject' => 'Direct Sendfeather API test',
     'text' => 'Hello from Sendfeather.',
