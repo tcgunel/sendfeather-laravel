@@ -3,6 +3,7 @@
     "description": "Laravel mail transport and API client for Sendfeather.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://sendfeather.com",
     "keywords": [
         "email",
         "laravel",
@@ -10,6 +11,16 @@
         "mailer",
         "transport"
     ],
+    "authors": [
+        {
+            "name": "Tolga Can Günel",
+            "homepage": "https://github.com/tcgunel"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/tcgunel/sendfeather-laravel/issues",
+        "source": "https://github.com/tcgunel/sendfeather-laravel"
+    },
     "autoload": {
         "psr-4": {
             "Sendfeather\\Laravel\\": "src/"
@@ -27,7 +38,10 @@
     },
     "require": {
         "php": "^8.3",
-        "illuminate/support": "^12.0|^13.0",
-        "illuminate/mail": "^12.0|^13.0"
-    }
+        "illuminate/http": "^12.0|^13.0",
+        "illuminate/mail": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }

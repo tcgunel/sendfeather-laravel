@@ -20,26 +20,17 @@ Reach for this driver when you want the HTTP API instead:
 
 ## Installation
 
-**This package is not published yet.** It lives inside the
-[Sendfeather](https://github.com/tcgunel/sendfeather) repository at
-`packages/sendfeather-laravel`; it is not on Packagist and has no repository of
-its own, so `composer require sendfeather/laravel` cannot resolve it.
-
-Until it is published, point a path repository at a local checkout:
-
-```json
-{
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../sendfeather/packages/sendfeather-laravel"
-        }
-    ]
-}
+```bash
+composer require sendfeather/laravel
 ```
 
+Requires PHP 8.3+ and Laravel 12 or 13. The service provider and the
+`Sendfeather` facade are registered automatically by package discovery.
+
+Publishing the config file is optional — the defaults read from the environment:
+
 ```bash
-composer require sendfeather/laravel:@dev
+php artisan vendor:publish --tag=sendfeather-config
 ```
 
 ## Configuration
@@ -52,7 +43,8 @@ Add the Sendfeather mailer to `config/mail.php`:
 ],
 ```
 
-Configure your environment:
+Create an API key in the Sendfeather dashboard under **API Keys** — it looks
+like `ulk_live_…` — and configure your environment:
 
 ```env
 MAIL_MAILER=sendfeather
@@ -96,6 +88,22 @@ $response = Sendfeather::emails()->send([
     'text' => 'Hello from Sendfeather.',
 ]);
 ```
+
+The response carries the message id, so you can store it against your own
+record and look the delivery up later:
+
+```php
+$id = $response['id'];              // email_...
+
+$email = Sendfeather::emails()->get($id)['data'];
+
+$email['status'];                   // queued, sent, delivered, bounced, ...
+$email['events'];                   // the delivery timeline
+```
+
+Failed requests throw `Illuminate\Http\Client\RequestException`, which carries
+the API's structured error — throttling, a suppressed recipient, an unverified
+sending domain — rather than the status code an SMTP transport would surface.
 
 ## License
 
